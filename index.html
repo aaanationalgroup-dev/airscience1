@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atmospheric Science Practice Test</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --background-color: #f8f9fa;
+            --text-color: #343a40;
+            --card-background: #ffffff;
+            --border-color: #dee2e6;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background-color: var(--card-background);
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        h2, h3 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* Forms and Inputs */
+        input[type="text"], select {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        /* Buttons */
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            margin-right: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        .btn-success:hover {
+            background-color: #1e7e34;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+        }
+        .btn-danger:hover {
+            background-color: #bd2130;
+        }
+
+        /* Quiz Specific Styles */
+        .question-title {
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .option {
+            padding: 10px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+        }
+
+        .option:hover {
+            background-color: #e9ecef;
+            border-color: var(--primary-color);
+        }
+
+        .selected {
+            background-color: var(--success-color);
+            color: white;
+            border-color: var(--success-color);
+        }
+
+        .correct {
+            background-color: var(--success-color) !important;
+            color: white;
+        }
+
+        .incorrect {
+            background-color: var(--danger-color) !important;
+            color: white;
+        }
+
+        .hint-box {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 15px;
+            border-radius: 4px;
+            border: 1px solid #ffeeba;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        /* Results Page Styles */
+        .results-summary {
+            font-size: 1.2em;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .incorrect-solution {
+            border: 1px solid var(--danger-color);
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+            background-color: #f8d7da;
+        }
+
+        .solution-math {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        
+        .solution-math p, .solution-math ul, .solution-math ol {
+            margin: 5px 0;
+        }
+        
+        .theory-box {
+            border-left: 5px solid var(--primary-color);
+            padding: 10px;
+            margin: 10px 0;
+            background-color: #f0f8ff;
+        }
+        
+        .tts-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        .tts-controls select {
+             width: 250px;
+        }
+    </style>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Atmospheric Science Practice Test</h1>
+    </header>
+
+    <div class="container">
+        <div id="app-container">
+            </div>
+    </div>
+
+    <script>
+        const appContainer = document.getElementById('app-container');
+        let currentPage = 'home';
+        let studentName = '';
+        let currentQuestionIndex = 0;
+        let answers = Array(20).fill(null); 
+
+        // --- TTS and Voice Functions (FIXED) ---
+        const synth = window.speechSynthesis;
+        let voices = [];
+        let ttsReady = false;
+
+        function populateVoiceList() {
+            // Wait for voices to be loaded
+            voices = synth.getVoices().filter(voice => voice.lang.startsWith('en'));
+            const voiceSelect = document.getElementById('voice-select');
+            
+            if (voiceSelect) {
+                voiceSelect.innerHTML = '';
+                if (voices.length === 0) {
+                    const option = document.createElement('option');
+                    option.textContent = "Loading voices...";
+                    voiceSelect.appendChild(option);
+                    return;
+                }
+                
+                voices.forEach((voice, index) => {
+                    const option = document.createElement('option');
+                    option.textContent = `${voice.name} (${voice.lang}) ${voice.default ? ' (Default)' : ''}`;
+                    option.value = index;
+                    voiceSelect.appendChild(option);
+                });
+                ttsReady = true;
+            }
+        }
+
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = populateVoiceList;
+        }
+        if (voices.length === 0) {
+            setTimeout(populateVoiceList, 500); 
+        }
+
+
+        function speakContent(elementId) {
+            if (!ttsReady || voices.length === 0) {
+                 alert("Text-to-Speech voices are not ready. Please ensure your browser supports TTS and try refreshing.");
+                 return;
+            }
+
+            if (synth.speaking) {
+                synth.cancel();
+            }
+            
+            const element = document.getElementById(elementId);
+            if (!element) return;
+
+            // Get text, cleaning up math notation for better reading
+            const clone = element.cloneNode(true);
+            clone.querySelectorAll('.MathJax').forEach(el => el.remove()); 
+            
+            let text = clone.innerText || clone.textContent;
+            
+            text = text.replace(/(\(\d+\))/, ''); 
+            text = text.replace(/\[|\]|\(|\)|\{|\}|\*|_|\\text|\\binom|\\dots|\\cdot|\\le|\\ge|\\times|\\frac|\\pi/g, ' '); 
+            text = text.replace(/_{2,}/g, ' blank '); 
+            text = text.replace(/\s+/g, ' ').trim(); 
+
+            const voiceSelect = document.getElementById('voice-select');
+            const selectedVoiceIndex = voiceSelect ? parseInt(voiceSelect.value) : 0;
+            const selectedVoice = voices[selectedVoiceIndex];
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.voice = selectedVoice || voices[0];
+            utterance.rate = 1.0;
+            utterance.pitch = 1.0;
+
+            synth.speak(utterance);
+        }
+
+        // --- View Rendering Functions ---
+
+        function typesetMath() {
+            if (window.MathJax) {
+                setTimeout(() => {
+                    MathJax.typesetPromise();
+                }, 50);
+            }
+        }
+        
+        function startTest() {
+            const nameInput = document.getElementById('student-name');
+            studentName = nameInput ? (nameInput.value || 'Guest Student') : 'Guest Student';
+            currentQuestionIndex = 0;
+            answers = Array(questions.length).fill(null);
+            renderTestPage();
+        }
+
+        function selectAnswer(element, qIndex) {
+            const options = document.querySelectorAll('#options-container .option');
+            options.forEach(opt => opt.classList.remove('selected'));
+
+            element.classList.add('selected');
+            answers[qIndex] = element.getAttribute('data-option');
+        }
+
+        function showHint(qIndex) {
+            const hintBox = document.getElementById(`hint-box-${qIndex}`);
+            if (hintBox) {
+                hintBox.style.display = 'block';
+                typesetMath();
+            }
+        }
+
+        function nextQuestion() {
+            if (answers[currentQuestionIndex] === null) {
+                alert("Please select an answer before moving to the next question.");
+                return;
+            }
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                renderTestPage();
+            } else if (currentQuestionIndex === questions.length - 1) {
+                renderResultsPage();
+            }
+        }
+        
+        function retakeTest() {
+            currentPage = 'home';
+            currentQuestionIndex = 0;
+            answers = Array(questions.length).fill(null);
+            renderHomePage();
+        }
+        
+        function renderHomePage() {
+            appContainer.innerHTML = `
+                <div class="card">
+                    <h2>Atmospheric Science: Prerequisites</h2>
+                    <p>To ensure a solid foundation for the subsequent questions, please review the core relationships between atmospheric variables. The following principles govern **Pressure (\\(P\\)), Temperature (\\(T\\)), Density (\\(\\rho\\)), Altitude (\\(Z\\)), and Humidity (\\(H\\))**.</p>
+                    <input type="text" id="student-name" placeholder="Enter your name" value="${studentName}">
+                    <div class="tts-controls">
+                        <select id="voice-select"></select>
+                        <button onclick="speakContent('home-content-for-tts')">Start Reading</button>
+                    </div>
+                    <button class="btn-success" onclick="startTest()">Start Practice (20 Questions)</button>
+                </div>
+                
+                <div class="card" id="home-content-for-tts">
+                    <h2>Atmospheric Variables: Calculation Relationships</h2>
+                    <p>This section provides a detailed overview of the core mathematical and physical relationships governing Atmospheric Science variables (Pressure, Temperature, Density, Altitude, and Humidity), necessary for understanding the underlying principles.</p>
+                    
+                    <hr>
+                    
+                    <h3>1. Ideal Gas Law (P, ρ, T)</h3>
+                    <div class="theory-box">
+                        <p>The **Ideal Gas Law** states that the pressure, density, and temperature of dry air are related by the equation: \\(P = \\rho R T\\), where \\(R\\) is the specific gas constant for dry air. This law governs most thermodynamic interactions in the atmosphere.</p>
+                        <p><strong>Example 1 (Density vs. Temperature, P constant):</strong> If a fixed mass of air warms up (\\(T \\uparrow\\)) without changing its pressure, its volume expands, causing its **Density (\\(\\rho\\)) to decrease** (warm air is less dense and tends to rise). </p>
+                        <p><strong>Example 2 (Pressure vs. Temperature, \\(\\rho\\) constant):</strong> If air in a sealed balloon is heated (\\(T \\uparrow\\)), the volume (and thus \\(\\rho\\)) remains constant, forcing the **Pressure (\\(P\\)) to increase** internally (more energetic molecular collisions). </p>
+                        <p><strong>Example 3 (Cold Air and Pressure):</strong> In a high-pressure system, a large mass of cold air (\\(T \\downarrow\\)) often settles. To maintain hydrostatic balance, this cold air is significantly **more dense (\\(\\rho \\uparrow\\))** than the surrounding air column, resulting in a high-pressure system.</p>
+                    </div>
+                    
+                    <hr>
+
+                    <h3>2. Humidity and Density (H, ρ)</h3>
+                    <div class="theory-box">
+                        <p>The presence of water vapor (\\(H_2O\\)) significantly affects air density because the molecular weight of water vapor (18 g/mol) is less than the average molecular weight of dry air (approx. 29 g/mol).</p>
+                        <p><strong>Example 4 (Moist Air Buoyancy):</strong> Given the same pressure and temperature, a parcel of **moist air is less dense** than dry air. This enhanced buoyancy contributes to the initiation of convection and thunderstorm development.</p>
+                        <p><strong>Example 5 (Surface Pressure Change):</strong> When a column of heavy dry air is replaced by a column of light moist air, the total weight of the air column decreases, leading to a **drop in measured surface Pressure (\\(P \\downarrow\\))** even if the temperature doesn't change.</p>
+                    </div>
+
+                    <hr>
+
+                    <h3>3. Altitude and Pressure (Hydrostatic Balance)</h3>
+                    <div class="theory-box">
+                        <p>Pressure is the weight of the air above a point. Because air is highly compressible, pressure decreases exponentially with increasing altitude (\\(Z \\uparrow\\)), as described by the Hydrostatic Equation (\\(\\frac{dP}{dz} = -\\rho g\\)).</p>
+                        <p><strong>Example 6 (Pressure Halving):</strong> Approximately half of the atmosphere's mass lies below 5.5 km. Therefore, the atmospheric pressure at an altitude of 5.5 km is about **50% of the sea-level pressure** (approx. 500 hPa).</p>
+                        <p><strong>Example 7 (Pressure Gradient Force):</strong> The horizontal difference in pressure (the pressure gradient) over a fixed distance is directly proportional to the force that drives wind. A **steeper gradient (larger \\(\\Delta P / \\Delta x\\))** results in stronger wind speeds.</p>
+                    </div>
+                    
+                    <hr>
+
+                    <h3>4. Adiabatic Processes and Lapse Rates (T, Z, H)</h3>
+                    <div class="theory-box">
+                        <p>Adiabatic processes involve temperature change due only to expansion (cooling) or compression (warming), without any heat exchange with the environment. Lapse rates describe the rate of temperature change with height.</p>
+                        <p><strong>Example 8 (Dry Adiabatic Lapse Rate - DALR):</strong> An unsaturated air parcel rising \\(1 \\text{ km}\\) must cool by the DALR of approximately **\\(10^\\circ \\text{C}\\)** due to expansion against lower ambient pressure.</p>
+                        <p><strong>Example 9 (Saturated Adiabatic Lapse Rate - SALR):</strong> A saturated air parcel rising \\(1 \\text{ km}\\) cools by the SALR, typically **\\(6^\\circ \\text{C}\\)**. The slower cooling rate is because latent heat is released as water vapor condenses, partially offsetting the cooling from expansion.</p>
+                        <p><strong>Example 10 (Sinking Air Warming):</strong> When air sinks (subsidence), it is compressed and warms at the DALR (\\(10^\\circ \\text{C}\\) per \\(1 \\text{ km}\\)) because compression quickly causes any humidity to drop below saturation.</p>
+                        <p><strong>Example 11 (Absolute Instability):</strong> If the Environmental Lapse Rate (\\(ELR\\)) is greater than \\(10^\\circ \\text{C/km}\\) (e.g., \\(12^\\circ \\text{C/km}\\)), the air is absolutely unstable. A lifted parcel cools only \\(10^\\circ \\text{C}\\) but the environment cools \\(12^\\circ \\text{C}\\), keeping the parcel **warmer and lighter than the environment**, causing spontaneous vertical movement.</p>
+                        <p><strong>Example 12 (Temperature Inversion Stability):</strong> A **Temperature Inversion** (where \\(T\\) increases with \\(Z\\)) is an extremely stable condition (\\(ELR < 0\\)). Any air parcel lifted will immediately become colder and heavier than the surrounding environment, inhibiting vertical motion and trapping pollution below the inversion layer.</p>
+                    </div>
+                </div>
+            `;
+            // Call populateVoiceList and typesetMath immediately after rendering content
+            populateVoiceList();
+            typesetMath();
+        }
+
+        function renderTestPage() {
+            currentPage = 'test';
+            const q = questions[currentQuestionIndex];
+            const qNum = currentQuestionIndex + 1;
+            const totalQuestions = questions.length;
+            const selectedAnswer = answers[currentQuestionIndex];
+            
+            appContainer.innerHTML = `
+                <div class="card">
+                    <h2>Practice Question ${qNum} of ${totalQuestions}</h2>
+                    <p>Student: **${studentName}**</p>
+                    <div class="tts-controls">
+                        <select id="voice-select"></select>
+                        <button onclick="speakContent('question-content')">Read Question</button>
+                    </div>
+                    <div id="question-content">
+                        <div class="question-title">${q.q}</div>
+                        <div id="options-container">
+                            ${q.options.map((option, index) => `
+                                <div class="option ${selectedAnswer === option.charAt(0) ? 'selected' : ''}" 
+                                     data-option="${option.charAt(0)}" 
+                                     onclick="selectAnswer(this, ${currentQuestionIndex})">
+                                    ${option}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div id="hint-box-${currentQuestionIndex}" class="hint-box">
+                        <p><strong>Hint:</strong></p>
+                        <p>${q.hint}</p>
+                    </div>
+
+                    <div class="navigation-buttons">
+                        <button class="btn-secondary" onclick="showHint(${currentQuestionIndex})">Hint</button>
+                        <button class="btn-success" onclick="nextQuestion()">Next Question</button>
+                    </div>
+                </div>
+            `;
+            // Call populateVoiceList and typesetMath immediately after rendering content
+            populateVoiceList(); 
+            typesetMath();
+        }
+
+        function renderResultsPage() {
+            currentPage = 'results';
+            let correctCount = 0;
+            const incorrectSolutions = [];
+
+            questions.forEach((q, index) => {
+                const studentAnswer = answers[index];
+                const isCorrect = studentAnswer === q.correct;
+                if (isCorrect) {
+                    correctCount++;
+                } else {
+                    incorrectSolutions.push({
+                        qNum: index + 1,
+                        question: q.q,
+                        studentAnswer: studentAnswer ? studentAnswer : 'N/A',
+                        correctAnswer: q.correct,
+                        solution: q.solution
+                    });
+                }
+            });
+
+            const totalQuestions = questions.length;
+            const reportText = `
+                <div class="results-summary">
+                    <h2>Analysis Report for ${studentName}</h2>
+                    <p>You have completed the practice! You demonstrated excellent focus and diligence in your studies.</p>
+                    <p>You answered **${correctCount}** out of ${totalQuestions} questions correctly.</p>
+                </div>
+                
+                ${incorrectSolutions.length > 0 ? `
+                    <h3>Review of Incorrect Answers</h3>
+                    <p>Please carefully review the solutions for the problems you missed. Use this as an opportunity to reinforce your understanding of atmospheric principles.</p>
+                    <div id="incorrect-solutions-list">
+                    ${incorrectSolutions.map(item => `
+                        <div class="incorrect-solution">
+                            <h4>Question ${item.qNum}</h4>
+                            <p><strong>Original Question:</strong> ${item.question}</p>
+                            <p><strong>Your Answer:</strong> Option ${item.studentAnswer}</p>
+                            <p><strong>Correct Answer:</strong> Option ${item.correctAnswer}</p>
+                            <p><strong>Detailed Solution:</strong></p>
+                            <div class="solution-math">${item.solution}</div>
+                        </div>
+                    `).join('')}
+                    </div>
+                ` : `
+                    <h3>Perfect Score!</h3>
+                    <p>You answered all questions correctly. Exceptional work!</p>
+                `}
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn-primary" onclick="retakeTest()">Retake Practice</button>
+                </div>
+            `;
+
+            appContainer.innerHTML = `<div class="card" id="results-report">${reportText}</div>`;
+            typesetMath();
+        }
+
+        // --- NEW ATMOSPHERIC SCIENCE QUESTIONS ---
+        const questions = [
+            // Q1: Ideal Gas Law (T and Density)
+            { 
+                q: "According to the Ideal Gas Law (\\(P = \\rho R T\\)), if a parcel of air is heated rapidly while keeping its pressure constant (an isobaric process), what is the immediate effect on its density (\\(\\rho\\))?",
+                options: ["A. Density increases because the air expands.", "B. Density decreases because the air expands.", "C. Density remains constant since pressure is fixed.", "D. Density increases, causing the air to sink."], 
+                hint: "If temperature (T) increases and pressure (P) is constant, what must happen to density (\\(\\rho\\)) to maintain the equality \\(P/T = \\rho R\\)?", 
+                solution: "Since \\(P = \\rho R T\\), if P is constant and T increases, \\(\\rho\\) must decrease proportionally. This is why **warm air is less dense** and rises, leading to buoyancy. Correct Answer: B", 
+                correct: 'B' 
+            },
+            // Q2: Hydrostatic Balance (Pressure and Altitude)
+            { 
+                q: "Which statement best describes the relationship between atmospheric pressure (P) and altitude (Z)?",
+                options: ["A. Pressure increases linearly with altitude.", "B. Pressure decreases linearly with altitude.", "C. Pressure decreases exponentially with altitude.", "D. Pressure remains constant until the tropopause."], 
+                hint: "Atmospheric pressure is the weight of the air column above. Since air is compressible, the weight of a fixed volume decreases as you go up.", 
+                solution: "Atmospheric pressure is governed by the weight of the air column above. Because air is highly compressible, density decreases with altitude, causing pressure to decrease **exponentially**, not linearly. Correct Answer: C", 
+                correct: 'C' 
+            },
+            // Q3: Humidity and Density
+            { 
+                q: "Assuming two parcels of air are at the exact same pressure (P) and temperature (T), which parcel will have a lower density (\\(\\rho\\))?",
+                options: ["A. The parcel with dry air.", "B. The parcel with humid air (high water vapor content).", "C. They will have the same density.", "D. Density depends solely on altitude, not humidity."], 
+                hint: "Compare the molecular weight of water vapor (18 g/mol) to the average molecular weight of dry air (approx. 29 g/mol).", 
+                solution: "Water vapor (\\(H_2O\\)) has a lower molecular mass (18 g/mol) than the average dry air molecule (approx. 29 g/mol). Therefore, replacing heavier nitrogen and oxygen molecules with lighter water molecules results in **less dense (lighter) humid air** at the same P and T. Correct Answer: B", 
+                correct: 'B' 
+            },
+            // Q4: Dry Adiabatic Lapse Rate (DALR)
+            { 
+                q: "An unsaturated air parcel rises from sea level to an altitude of 2.0 km. Assuming adiabatic processes, what is its approximate change in temperature?",
+                options: ["A. It warms by \\(12^\\circ \\text{C}\\).", "B. It cools by \\(20^\\circ \\text{C}\\).", "C. It cools by \\(12^\\circ \\text{C}\\).", "D. It warms by \\(20^\\circ \\text{C}\\)."], 
+                hint: "The Dry Adiabatic Lapse Rate (DALR) is \\(9.8^\\circ \\text{C}\\) per 1 km, typically rounded to \\(10^\\circ \\text{C/km}\\). Rising air cools due to expansion.", 
+                solution: "Rising unsaturated air cools at the DALR (\\(10^\\circ \\text{C/km}\\)). Rising 2.0 km results in a temperature change of \\(2.0 \\text{ km} \\times 10^\\circ \\text{C/km} = 20^\\circ \\text{C}\\) cooling. Correct Answer: B", 
+                correct: 'B' 
+            },
+            // Q5: Saturated Adiabatic Lapse Rate (SALR)
+            { 
+                q: "A saturated air parcel cools more slowly than a dry air parcel as it rises. What physical process is responsible for this slower cooling rate?",
+                options: ["A. Evaporation of raindrops releases sensible heat.", "B. Condensation of water vapor releases latent heat.", "C. The parcel mixes with warmer surrounding air.", "D. Saturated air is less compressible."], 
+                hint: "The transition of water from a gaseous state to a liquid state releases energy.", 
+                solution: "As a saturated parcel rises, water vapor condenses into clouds (phase change). **Condensation releases latent heat** into the air parcel, which partially counteracts the cooling caused by adiabatic expansion. This results in the SALR (approx. \\(6^\\circ \\text{C/km}\\)) being less than the DALR (\\(10^\\circ \\text{C/km}\\)). Correct Answer: B", 
+                correct: 'B' 
+            },
+            // Q6: Temperature Inversion and Stability
+            { 
+                q: "A **temperature inversion** (temperature increasing with altitude) represents a state of:",
+                options: ["A. Absolute instability.", "B. Conditional instability.", "C. Absolute stability.", "D. Neutral stability."], 
+                hint: "If you lift a parcel of air into an inversion layer, it cools (DALR/SALR) while the surrounding environment is warming. Is the lifted parcel now warmer or colder than its environment?", 
+                solution: "In an inversion, the environmental temperature is rising with height. Any air parcel lifted will cool adiabatically (approx. \\(10^\\circ \\text{C/km}\\) or \\(6^\\circ \\text{C/km}\\)) and instantly become colder and therefore **denser** than the surrounding air. This immediately forces the parcel back down, indicating **Absolute Stability**. Correct Answer: C", 
+                correct: 'C' 
+            },
+            // Q7: Pressure and Wind (Pressure Gradient Force)
+            { 
+                q: "What condition creates the strongest wind speeds?",
+                options: ["A. A small pressure gradient over a large distance.", "B. A steep pressure gradient over a small distance.", "C. Isothermal (constant temperature) conditions.", "D. Geostrophic balance with zero pressure gradient."], 
+                hint: "The Pressure Gradient Force (PGF) is proportional to the change in pressure (\\(\\Delta P\\)) divided by the distance (\\(\\Delta x\\)).", 
+                solution: "Wind is driven by the Pressure Gradient Force (PGF). A **steep gradient** (large pressure change over a small distance) means a strong PGF, resulting in high wind speeds. Correct Answer: B", 
+                correct: 'B' 
+            },
+            // Q8: Relationship between P, ρ, and T (Density Advection)
+            { 
+                q: "If cold, dense air (high \\(\\rho\\), low T) moves into a region previously occupied by warm, less dense air (low \\(\\rho\\), high T), what change is most likely observed in the surface pressure (P), assuming altitude is constant?",
+                options: ["A. Pressure decreases.", "B. Pressure increases.", "C. Pressure remains constant.", "D. Temperature increases, canceling the density effect."], 
+                hint: "Pressure is the total weight of the air column above. Which column is heavier: cold/dense or warm/less dense?", 
+                solution: "Cold, dense air columns are heavier than warm, less dense air columns. When a heavier column moves in, the total weight above the surface increases, leading to a **rise in surface pressure**. Correct Answer: B", 
+                correct: 'B' 
+            },
+            // Q9: Calculation of Atmospheric Height (Pressure Reduction)
+            { 
+                q: "An altimeter registers a pressure of 700 hPa. Knowing that standard sea-level pressure is 1013 hPa, at which approximate altitude (Z) in the atmosphere is this reading typically taken?",
+                options: ["A. 1.0 km (1,000 m)", "B. 3.0 km (3,000 m)", "C. 5.5 km (5,500 m)", "D. 10.0 km (10,000 m)"], 
+                hint: "Pressure drops quickly near the surface. The pressure drops roughly 1 hPa for every 8 meters near sea level.", 
+                solution: "The pressure drop from 1013 hPa to 700 hPa is 313 hPa. Using the rough approximation of 1 hPa per 8 meters, the height is approximately \\(313 \\times 8 \\approx 2500 \\text{ m}\\), or **3.0 km** (Standard atmosphere lists 700 hPa at ~3.0 km). Correct Answer: B", 
+                correct: 'B' 
+            },
+            // Q10: Lifting Condensation Level (LCL)
+            { 
+                q: "An unsaturated air parcel is lifted from the surface. The altitude at which the parcel's temperature cools to the dew point temperature, causing condensation and cloud formation, is called the:",
+                options: ["A. Environmental Lapse Rate (ELR).", "B. Tropopause.", "C. Lifting Condensation Level (LCL).", "D. Level of Free Convection (LFC)."], 
+                hint: "This is the level where rising air first reaches 100% relative humidity, initiating the release of latent heat.", 
+                solution: "The **Lifting Condensation Level (LCL)** is the height at which the temperature of a rising air parcel reaches its dew point, leading to saturation and the beginning of cloud formation. Correct Answer: C", 
+                correct: 'C' 
+            },
+            // Q11: Humidity and Apparent Temperature
+            { 
+                q: "Why does high relative humidity (H) make a hot day feel even hotter (high apparent temperature)?",
+                options: ["A. Water vapor has a higher specific heat than dry air.", "B. The saturated air increases the dry adiabatic lapse rate.", "C. High humidity reduces the rate of evaporative cooling from the skin.", "D. Humid air is less dense, causing increased solar absorption."], 
+                hint: "Our body cools down primarily through the evaporation of sweat. How does humidity affect evaporation?", 
+                solution: "When the air is highly saturated (high humidity), the rate at which sweat can evaporate from the skin decreases drastically. Since **evaporative cooling** is inhibited, the body retains more heat, making the air feel much hotter. Correct Answer: C", 
+                correct: 'C' 
+            },
+            // Q12: Adiabatic Warming (Foehn/Chinook Winds)
+            { 
+                q: "A parcel of air descends 3.0 km down the lee side of a mountain. If it is unsaturated throughout the descent, what will be its approximate temperature change?",
+                options: ["A. It cools by \\(30^\\circ \\text{C}\\).", "B. It warms by \\(30^\\circ \\text{C}\\).", "C. It warms by \\(18^\\circ \\text{C}\\).", "D. It cools by \\(18^\\circ \\text{C}\\)."], 
+                hint: "Sinking air is compressed and warms at the DALR (\\(10^\\circ \\text{C/km}\\)).", 
+                solution: "Sinking air is compressed by the increasing ambient pressure and warms adiabatically at the DALR (\\(10^\\circ \\text{C/km}\\)). A descent of 3.0 km results in warming of \\(3.0 \\text{ km} \\times 10^\\circ \\text{C/km} = 30^\\circ \\text{C}\\). Correct Answer: B", 
+                correct: 'B' 
+            },
+            // Q13: Stability (Lapse Rate Comparison)
+            { 
+                q: "The atmosphere is considered **Absolutely Unstable** when the Environmental Lapse Rate (ELR) is:",
+                options: ["A. Less than \\(0^\\circ \\text{C/km}\\) (an inversion).", "B. Between the SALR and the DALR.", "C. Greater than the Dry Adiabatic Lapse Rate (DALR).", "D. Equal to the Saturated Adiabatic Lapse Rate (SALR)."], 
+                hint: "Absolute instability occurs when both dry and saturated air parcels rise spontaneously because they are always warmer than the environment.", 
+                solution: "If the ELR cools faster than the DALR (ELR > DALR, e.g., > \\(10^\\circ \\text{C/km}\\)), any air parcel lifted (whether dry or saturated) will be warmer than the environment, leading to spontaneous acceleration and **Absolute Instability**. Correct Answer: C", 
+                correct: 'C' 
+            },
+            // Q14: Pressure Units
+            { 
+                q: "The standard international unit used by meteorologists to measure atmospheric pressure (P) is the Pascal (Pa) or kilopascal (kPa). What older unit is still commonly used on weather maps and equals 100 Pascals?",
+                options: ["A. Joule", "B. Knot", "C. Barometer", "D. Hectopascal (hPa)"], 
+                hint: "This unit is often equivalent to the millibar (mb).", 
+                solution: "The **Hectopascal (hPa)** is the modern international equivalent of the millibar (mb), where \\(1 \\text{ hPa} = 100 \\text{ Pa}\\). It is the standard unit for pressure reporting on most global weather charts. Correct Answer: D", 
+                correct: 'D' 
+            },
+            // Q15: Altitude and Boiling Point
+            { 
+                q: "As altitude (Z) increases, atmospheric pressure (P) decreases. What effect does this have on the boiling point of water?",
+                options: ["A. The boiling point increases, requiring more heat.", "B. The boiling point decreases, requiring less heat.", "C. The boiling point remains constant at \\(100^\\circ \\text{C}\\).", "D. The boiling point becomes independent of humidity."], 
+                hint: "Boiling occurs when the vapor pressure of water equals the ambient atmospheric pressure.", 
+                solution: "Since boiling occurs when vapor pressure equals ambient pressure, lower atmospheric pressure at high altitudes means water reaches its boiling point at a **lower temperature** (less heat is required). Correct Answer: B", 
+                correct: 'B' 
+            },
+            // Q16: Absolute vs. Relative Humidity
+            { 
+                q: "If the air temperature (T) increases but the amount of water vapor in the air remains constant, what happens to the relative humidity (H)?",
+                options: ["A. Relative humidity increases.", "B. Relative humidity decreases.", "C. Relative humidity remains constant.", "D. Relative humidity drops to zero."], 
+                hint: "Relative humidity is the ratio of the actual water vapor content to the maximum possible water vapor content (saturation), and saturation capacity increases with temperature.", 
+                solution: "The amount of water vapor the air can hold (saturation capacity) increases exponentially with T. If T increases while the actual water vapor content stays the same, the percentage of saturation (**relative humidity**) must **decrease**. Correct Answer: B", 
+                correct: 'B' 
+            },
+            // Q17: The Effect of Latent Heat on Storms
+            { 
+                q: "The process of condensation (releasing latent heat) within a developing thunderstorm primarily contributes to its intensity by:",
+                options: ["A. Increasing the overall pressure of the air mass.", "B. Cooling the upper atmosphere to promote sinking.", "C. Providing a massive source of energy to maintain buoyancy and updrafts.", "D. Reducing the molecular weight of the air mass."], 
+                hint: "The release of latent heat causes the parcel to stay warmer than the surrounding air (making SALR < DALR). What does warm, buoyant air do?", 
+                solution: "The heat released during condensation warms the air parcel, making it highly buoyant. This continuous **energy source** fuels the powerful, persistent updrafts (convection) required for intense thunderstorm development. Correct Answer: C", 
+                correct: 'C' 
+            },
+            // Q18: Calculating Density (Ideal Gas Law Manipulation)
+            { 
+                q: "Rearranging the Ideal Gas Law (\\(P = \\rho R T\\)) to solve for air density (\\(\\rho\\)) yields the formula:",
+                options: ["A. \\(\\rho = P R T\\)", "B. \\(\\rho = R T / P\\)", "C. \\(\\rho = P / (R T)\\)", "D. \\(\\rho = T / (P R)\\)"], 
+                hint: "Use basic algebra to isolate \\(\\rho\\).", 
+                solution: "Starting with \\(P = \\rho R T\\), divide both sides by \\(R T\\) to isolate \\(\\rho\\): \\(\\rho = \\frac{P}{R T}\\). This shows that density is directly proportional to pressure and inversely proportional to temperature. Correct Answer: C", 
+                correct: 'C' 
+            },
+            // Q19: Atmospheric Layer Temperature Gradient
+            { 
+                q: "In which layer of the atmosphere does temperature (T) increase with increasing altitude (Z), primarily due to the absorption of solar radiation by ozone (\\(O_3\\))?",
+                options: ["A. Troposphere", "B. Stratosphere", "C. Mesosphere", "D. Thermosphere"], 
+                hint: "This layer is located directly above the tropopause.", 
+                solution: "The **Stratosphere** exhibits a temperature inversion (T increases with Z) because the ozone layer absorbs UV radiation, heating the air at higher altitudes first. This inversion acts as a lid, stabilizing the atmosphere and separating it from the troposphere below. Correct Answer: B", 
+                correct: 'B' 
+            },
+            // Q20: Effect of Vertical Motion on Pressure
+            { 
+                q: "Rapid, large-scale **subsidence** (sinking air) typically leads to what two effects near the surface?",
+                options: ["A. Decreasing Temperature (T) and Decreasing Pressure (P).", "B. Increasing Temperature (T) and Increasing Pressure (P).", "C. Increasing Humidity (H) and Decreasing Density (\\(\\rho\\)).", "D. Constant Pressure (P) and Decreasing Temperature (T)."], 
+                hint: "Sinking air is compressed (warming) and causes a build-up of air mass (weight).", 
+                solution: "Sinking air is **compressed**, leading to adiabatic **warming (T increases)**. Sinking motion also means air is converging and piling up at the surface, increasing the weight of the air column and thus **increasing the pressure (P increases)**. Correct Answer: B", 
+                correct: 'B' 
+            }
+        ];
+
+
+        // Call renderHomePage to load the new content on initial page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHomePage();
+        });
+
+    </script>
+</body>
+</html>
